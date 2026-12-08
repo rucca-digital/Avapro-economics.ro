@@ -46,10 +46,11 @@ export function Credibility() {
                 className="hover-sheen group relative flex flex-col gap-2 overflow-hidden bg-background p-6 transition-colors duration-300 hover:bg-foreground/[0.03] md:p-8"
                 style={{ ["--sheen" as string]: `${accent}3d` } as React.CSSProperties}
               >
-                {/* accent bloom behind the number on hover */}
+                {/* accent bloom behind the number on hover (desktop only — a
+                    blurred layer phones can never trigger costs GPU for nothing) */}
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute -left-3 -top-4 size-28 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-50"
+                  className="pointer-events-none absolute -left-3 -top-4 hidden size-28 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-50 md:block"
                   style={{ background: accent }}
                 />
                 {/* accent bar that grows in on hover */}

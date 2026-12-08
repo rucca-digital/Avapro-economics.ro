@@ -140,17 +140,26 @@
    ============================================================ */
 
 /* --- Chrome / metallic accent ----------------------------- */
-/* Vertical silver gradient clipped to text = the single brand accent. */
+/* Vertical silver gradient clipped to text = the single brand accent.
+   Mobile fallback: a solid color. `background-clip: text` on an element that
+   also carries a transform (our word-reveal motion) silently drops out on
+   several Android browsers — the text renders fully invisible. So we only
+   clip the gradient at >=md, and keep a guaranteed-visible solid below it. */
 .text-chrome {
-  background-image: linear-gradient(
-    180deg,
-    color-mix(in oklab, var(--foreground) 100%, transparent) 0%,
-    color-mix(in oklab, var(--foreground) 72%, transparent) 42%,
-    color-mix(in oklab, var(--foreground) 38%, transparent) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: color-mix(in oklab, var(--foreground) 90%, transparent);
+}
+@media (min-width: 768px) {
+  .text-chrome {
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--foreground) 100%, transparent) 0%,
+      color-mix(in oklab, var(--foreground) 72%, transparent) 42%,
+      color-mix(in oklab, var(--foreground) 38%, transparent) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 }
 
 /* Brighter polished-chrome variant for the biggest type.
@@ -212,6 +221,15 @@
     transparent
   );
   filter: blur(40px);
+}
+/* A large blur() layer is one of the heaviest things an Android GPU has to
+   repaint while scrolling. The radial already fades to transparent on its
+   own, so on phones we drop the filter entirely — near-identical look, far
+   cheaper. */
+@media (max-width: 767px) {
+  .ambient-glow {
+    filter: none;
+  }
 }
 
 .card-surface {

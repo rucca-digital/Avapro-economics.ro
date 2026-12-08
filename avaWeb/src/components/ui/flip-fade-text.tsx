@@ -43,10 +43,14 @@ const defaultWords = ["LOADING", "COMPUTING", "SEARCHING", "RETRIEVING", "ASSEMB
 // Memoized Letter component for performance
 const Letter = memo(function Letter({
     char,
-    letterDuration
+    letterDuration,
+    enterDelay,
+    exitDelay,
 }: {
     char: string
     letterDuration: number
+    enterDelay: number
+    exitDelay: number
 }) {
     return (
         <motion.span
@@ -66,6 +70,7 @@ const Letter = memo(function Letter({
                     transition: {
                         duration: letterDuration,
                         ease: [0.2, 0.65, 0.3, 0.9],
+                        delay: enterDelay,
                     },
                 },
                 exit: {
@@ -76,6 +81,7 @@ const Letter = memo(function Letter({
                     transition: {
                         duration: letterDuration * 0.67,
                         ease: "easeIn",
+                        delay: exitDelay,
                     },
                 },
             }}
@@ -100,7 +106,9 @@ const Word = memo(function Word({
     letterDuration: number
     textClassName?: string
 }) {
-    const letters = useMemo(() => text.split(""), [text])
+    const words = useMemo(() => text.split(" "), [text])
+
+    let runningIndex = 0
 
     return (
         <motion.div
@@ -113,27 +121,51 @@ const Word = memo(function Word({
             exit="exit"
             variants={{
                 initial: { opacity: 1 },
-                animate: {
-                    opacity: 1,
-                    transition: {
-                        staggerChildren: staggerDelay,
-                    },
-                },
-                exit: {
-                    opacity: 1,
-                    transition: {
-                        staggerChildren: exitStaggerDelay,
-                    },
-                },
+                animate: { opacity: 1 },
+                exit: { opacity: 1 },
             }}
         >
-            {letters.map((char, i) => (
-                <Letter
-                    key={`${char}-${i}`}
-                    char={char}
-                    letterDuration={letterDuration}
-                />
-            ))}
+            {words.map((word, wi) => {
+                const letters = word.split("")
+                // inline-flex never wraps internally → each word stays whole;
+                // wrapping only ever happens between words (on the parent flex).
+                const group = (
+                    <span
+                        key={`w-${wi}`}
+                        className="inline-flex"
+                        style={{ columnGap: "0.04em", whiteSpace: "nowrap" }}
+                    >
+                        {letters.map((char, li) => {
+                            const idx = runningIndex++
+                            return (
+                                <Letter
+                                    key={`${char}-${li}`}
+                                    char={char}
+                                    letterDuration={letterDuration}
+                                    enterDelay={idx * staggerDelay}
+                                    exitDelay={idx * exitStaggerDelay}
+                                />
+                            )
+                        })}
+                    </span>
+                )
+
+                if (wi < words.length - 1) {
+                    // Count the inter-word gap as a stagger step so the cadence
+                    // across the space matches the original per-character feel.
+                    runningIndex++
+                    return [
+                        group,
+                        <span
+                            key={`sp-${wi}`}
+                            aria-hidden
+                            className="inline-block"
+                            style={{ width: "0.32em" }}
+                        />,
+                    ]
+                }
+                return group
+            })}
         </motion.div>
     )
 })

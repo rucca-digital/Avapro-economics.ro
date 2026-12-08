@@ -27,18 +27,18 @@ export function Services() {
                 className="group card-surface hover-sheen relative flex flex-col gap-6 overflow-hidden rounded-3xl p-7 transition-colors duration-300 hover:border-foreground/25 md:p-9"
                 style={{ ["--sheen" as string]: `${accent}38` } as React.CSSProperties}
               >
-                {/* top highlight on hover */}
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-foreground/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                {/* accent bloom from the corner on hover */}
+                {/* top highlight — always on for phones (no hover), hover-driven on desktop */}
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-foreground/40 to-transparent opacity-100 transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100" />
+                {/* accent bloom from the corner — visible by default on phones, hover on desktop */}
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute -right-10 -top-12 size-40 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-30"
+                  className="pointer-events-none absolute -right-10 -top-12 size-40 rounded-full opacity-30 blur-3xl transition-opacity duration-500 md:opacity-0 md:group-hover:opacity-30"
                   style={{ background: accent }}
                 />
 
                 <div className="relative flex items-center justify-between">
                   <span
-                    className="grid size-12 place-items-center rounded-xl border border-foreground/12 bg-gradient-to-b from-foreground/10 to-transparent text-foreground transition-colors duration-300 group-hover:[border-color:color-mix(in_oklab,var(--track-accent)_55%,transparent)] group-hover:[color:var(--track-accent)]"
+                    className="grid size-12 place-items-center rounded-xl border bg-gradient-to-b from-foreground/10 to-transparent transition-colors duration-300 [border-color:color-mix(in_oklab,var(--track-accent)_55%,transparent)] [color:var(--track-accent)] md:border-foreground/12 md:text-foreground md:group-hover:[border-color:color-mix(in_oklab,var(--track-accent)_55%,transparent)] md:group-hover:[color:var(--track-accent)]"
                     style={{ ["--track-accent" as string]: accent } as React.CSSProperties}
                   >
                     <Icon className="size-6" aria-hidden />

@@ -158,7 +158,14 @@ export function Counter({
     const controls = animate(0, value, {
       duration,
       ease: EASE_OUT,
-      onUpdate: (v) => setDisplay(v),
+      // Only re-render when the *rounded* value actually changes — otherwise
+      // count-ups fire a React render every animation frame (≈60/s × every
+      // counter on screen), which is a real jank source on mobile.
+      onUpdate: (v) =>
+        setDisplay((prev) => {
+          const next = Math.round(v);
+          return next === prev ? prev : next;
+        }),
     });
     return () => controls.stop();
   }, [inView, value, duration, reduce]);
@@ -166,7 +173,7 @@ export function Counter({
   return (
     <span ref={ref} className={cn("tabular-nums", className)}>
       {prefix}
-      {Math.round(display)}
+      {display}
       {suffix}
     </span>
   );
@@ -199,27 +206,41 @@ export function WordReveal({
 
   const words = text.split(" ");
 
+  // One IntersectionObserver on the parent, children driven by stagger — NOT
+  // one observer per word. Per-word `whileInView` race-conditions on words that
+  // land on a wrap boundary: the observer can fire before layout settles, see
+  // the word as out-of-view, and with `once:true` never retry, leaving that
+  // single word stuck at opacity 0.
+  //
   // The animated class (often a `background-clip: text` chrome gradient) MUST
-  // live on the same element that carries the transform. If the gradient sits
-  // on a parent while children get `will-change: transform`, the children are
-  // promoted to their own layer and the clipped gradient never paints onto
-  // them — the words render invisible. So apply `className` per word.
+  // stay on the same element that carries the transform, so `className` is
+  // applied per word, not on the parent.
   return (
-    <span className="inline" aria-label={text}>
+    <motion.span
+      className="inline"
+      aria-label={text}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, margin: "-70px" }}
+      variants={{
+        hidden: {},
+        show: { transition: { delayChildren: delay, staggerChildren: stagger } },
+      }}
+    >
       {words.map((word, i) => (
         <motion.span
           key={`${word}-${i}`}
           aria-hidden
           className={cn("mr-[0.26em] inline-block", className)}
-          initial={{ opacity: 0, y }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-70px" }}
-          transition={{ duration, ease: EASE_OUT, delay: delay + i * stagger }}
+          variants={{
+            hidden: { opacity: 0, y },
+            show: { opacity: 1, y: 0, transition: { duration, ease: EASE_OUT } },
+          }}
         >
           {word}
         </motion.span>
       ))}
-    </span>
+    </motion.span>
   );
 }
 

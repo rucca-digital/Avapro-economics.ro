@@ -82,7 +82,7 @@ export function Capabilities() {
             staggerDelay={0.045}
             exitStaggerDelay={0.028}
             className="min-h-[420px] md:min-h-[460px]"
-            textClassName="text-[clamp(1.35rem,5vw,3.25rem)] md:text-[clamp(1.35rem,5vw,3.25rem)] gap-[0.04em] font-bold uppercase tracking-tight text-foreground"
+            textClassName="flex-wrap justify-center text-[clamp(2.25rem,10vw,3.25rem)] md:flex-nowrap md:text-[clamp(1.35rem,5vw,3.25rem)] gap-x-[0.04em] gap-y-0 font-bold uppercase tracking-tight text-foreground"
           />
         )}
       </Container>

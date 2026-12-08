@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { FlipText } from "@/components/ui/flip-text";
@@ -15,8 +16,26 @@ const TERMINAL = `$ ava ship --prod
 > live in 42s
 `;
 
+/** Sync read of the mobile breakpoint so we never mount FlipText on phones. */
+function useIsMobile() {
+  const [isMobile, setIsMobile] = React.useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(max-width: 767px)").matches
+  );
+  React.useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const onChange = () => setIsMobile(mq.matches);
+    onChange();
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  return isMobile;
+}
+
 export function Hero() {
   const reduce = useReducedMotion();
+  const isMobile = useIsMobile();
 
   // Subtle entrance for the surrounding copy; the flip headline animates itself.
   const rise = (delay: number) =>
@@ -45,14 +64,31 @@ export function Hero() {
           </motion.div>
 
           <h1 className="text-balance text-5xl font-semibold leading-[1.04] tracking-tight md:text-6xl lg:text-7xl">
-            <FlipText
-              className="block"
-              loop={false}
-              duration={1.3}
-              delay={0.15}
-            >
-              We engineer software
-            </FlipText>
+            {isMobile ? (
+              // Phones: a single cheap fade-up instead of ~18 animated 3D
+              // chars, each holding its own compositing layer.
+              <motion.span
+                className="block"
+                {...(reduce
+                  ? {}
+                  : {
+                      initial: { opacity: 0, y: 16 },
+                      animate: { opacity: 1, y: 0 },
+                      transition: { duration: 0.6, ease: EASE_OUT, delay: 0.05 },
+                    })}
+              >
+                We engineer software
+              </motion.span>
+            ) : (
+              <FlipText
+                className="block"
+                loop={false}
+                duration={1.3}
+                delay={0.15}
+              >
+                We engineer software
+              </FlipText>
+            )}
             <span className="text-chrome-bright mt-1 block">
               that outlasts trends.
             </span>
