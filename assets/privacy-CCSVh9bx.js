@@ -1,1 +1,0 @@
-import"./client-B_P3uMsJ.js";import{t as e}from"./Shell-DMVuEtHu.js";import{n as t}from"./LegalPages-cAB-nXvM.js";e(t,e=>e.meta.privacy);

@@ -1,0 +1,1 @@
+import{i as e}from"./client-DDgGNg8p.js";import{n as t}from"./Shell-B_N_kFRb.js";var n=e(),r=()=>(0,n.jsx)(t,{doc:`terms`}),i=()=>(0,n.jsx)(t,{doc:`privacy`}),a=()=>(0,n.jsx)(t,{doc:`cookies`});export{i as n,r,a as t};
