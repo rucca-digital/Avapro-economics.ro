@@ -1,0 +1,224 @@
+/* Only scan this site's files: the old site's classes stay out of the CSS. */
+@import "tailwindcss" source(none);
+@source "./**/*.{ts,tsx}";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "@fontsource/instrument-serif/400-italic.css";
+
+/*
+  AvaPro / "The Optimal Path"
+  Dark, quiet ground. One signal colour (lime) marks the path: progress,
+  selection, the thing that matters. Cobalt is only light, never text.
+*/
+@theme {
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --font-serif: "Instrument Serif", Georgia, serif;
+
+  --color-void: #08090d;
+  --color-panel: #0f1117;
+  --color-raise: #161922;
+  --color-edge: #232733;
+  --color-fog: #9ca0ad; /* 7.4:1 on void */
+  --color-bone: #eceae4;
+  --color-signal: #c6f432;
+  --color-cobalt: #4b5cff;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+  body {
+    @apply bg-void font-sans text-bone antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-void);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.035em;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .kicker {
+    @apply font-mono text-[11px] font-medium tracking-[0.18em] text-fog uppercase;
+  }
+  .serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .container-x {
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12;
+  }
+  /* Masked line for split-text reveals. */
+  .split-line {
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+  /* Card that catches the cursor light. --mx/--my are set from JS. */
+  .lit {
+    background:
+      radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, -20%),
+        rgb(255 255 255 / 0.07),
+        transparent 60%
+      ),
+      var(--color-panel);
+  }
+  .lit::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(
+      300px circle at var(--mx, 50%) var(--my, -20%),
+      rgb(198 244 50 / 0.55),
+      var(--color-edge) 70%
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+.grain {
+  display: none;
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Film grain only where it's cheap: a fixed full-screen layer costs real
+   frames on old phones, and nobody sees 5% noise on a small screen. */
+@media (hover: hover) and (pointer: fine) {
+  .grain {
+    display: block;
+  }
+}
+
+@keyframes notice-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* Scroll entrances (see useReveal). */
+[data-reveal="pending"] {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+[data-reveal="in"] {
+  transition:
+    opacity 0.4s var(--ease-out-strong),
+    transform 0.45s var(--ease-out-strong);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Mobile project carousel: cards turn as they pass the centre. Driven by the
+   scroll position on the compositor, so it stays locked to the finger. Browsers
+   without scroll timelines get a plain, equally smooth swipe. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .carousel-card {
+      animation: carousel-turn linear both;
+      animation-timeline: view(inline);
+    }
+  }
+}
+@keyframes carousel-turn {
+  0% {
+    transform: perspective(1000px) rotateY(-18deg) scale(0.95);
+    opacity: 0.9;
+  }
+  50% {
+    transform: perspective(1000px) rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(1000px) rotateY(18deg) scale(0.95);
+    opacity: 0.9;
+  }
+}
+
+/* Project dialog. A bottom sheet on phones, a rising panel on desktop. */
+.dialog-backdrop {
+  animation: fade-in 0.25s ease-out both;
+}
+.dialog-panel {
+  animation: sheet-in 0.32s var(--ease-out-strong) both;
+}
+.dialog-body {
+  animation: body-in 0.25s var(--ease-out-strong) both;
+}
+.dialog-backdrop.is-closing {
+  animation: fade-out 0.22s ease-in both;
+}
+.dialog-panel.is-closing {
+  animation: sheet-out 0.22s ease-in both;
+}
+@media (min-width: 1024px) {
+  .dialog-panel {
+    animation-name: panel-in;
+  }
+  .dialog-panel.is-closing {
+    animation-name: panel-out;
+  }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+@keyframes fade-out {
+  to { opacity: 0; }
+}
+@keyframes sheet-in {
+  from { transform: translate3d(0, 100%, 0); }
+}
+@keyframes sheet-out {
+  to { transform: translate3d(0, 100%, 0); }
+}
+@keyframes panel-in {
+  from { opacity: 0; transform: translate3d(0, 32px, 0); }
+}
+@keyframes panel-out {
+  to { opacity: 0; transform: translate3d(0, 16px, 0); }
+}
+@keyframes body-in {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+}

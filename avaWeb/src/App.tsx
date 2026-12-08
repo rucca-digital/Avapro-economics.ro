@@ -1,30 +1,28 @@
-import { SiteNav } from "@/components/site/site-nav";
-import { Hero } from "@/components/site/hero";
-import { Credibility } from "@/components/site/credibility";
 import { Capabilities } from "@/components/site/capabilities";
-import { Services } from "@/components/site/services";
-import { Projects } from "@/components/site/projects";
-import { StackShowcase } from "@/components/site/stack-showcase";
-import { Process } from "@/components/site/process";
-import { ClosingCTA } from "@/components/site/closing-cta";
-import { Footer } from "@/components/site/footer";
+import { Contact, Faq, Footer } from "@/components/site/closing";
+import { Header } from "@/components/site/header";
+import { Hero, Ticker } from "@/components/site/hero";
+import { Process, Services } from "@/components/site/services";
+import { Team } from "@/components/site/team";
+import { Work } from "@/components/site/work";
 
 export function App() {
   return (
-    <div className="relative min-h-svh bg-background text-foreground antialiased">
-      <SiteNav />
+    <>
+      <Header />
       <main>
         <Hero />
-        <Credibility />
+        <Ticker />
         <Capabilities />
+        <Work />
         <Services />
-        <Projects />
-        <StackShowcase />
         <Process />
-        <ClosingCTA />
+        <Team />
+        <Faq />
+        <Contact />
       </main>
       <Footer />
-    </div>
+    </>
   );
 }
 

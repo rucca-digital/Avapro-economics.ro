@@ -1,90 +1,42 @@
-"use client";
-
-import { useReducedMotion } from "framer-motion";
-import { FlipFadeText } from "@/components/ui/flip-fade-text";
-import { TwistingRibbon } from "@/components/ui/twisting-ribbon";
-import { Container, Eyebrow } from "./section";
-import { Reveal } from "./motion";
-
-const PHRASES = [
-  "Problem solving",
-  "System design",
-  "Machine Learning",
-  "Full-stack development",
-  "Performance",
-  "Architecture",
-];
-
-// Iridescent cool-metal palette — silver face catching blue / violet / cyan,
-// so it reads as a colored metallic ribbon while staying on-brand.
-const RIBBON_DARK = {
-  face: "#e3e8f2",
-  foldA: "#5b8def",
-  foldB: "#8b6cf0",
-  foldC: "#3fb8d8",
-};
-const RIBBON_LIGHT = {
-  face: "#3f4654",
-  foldA: "#4f7fe0",
-  foldB: "#7a5ce0",
-  foldC: "#2f9fc4",
-};
+import { CAPABILITIES, STACK, TONES } from "@/lib/site-data";
+import { cn } from "@/lib/utils";
+import { Chip, Container, Reveal, SectionHeading } from "./ui";
 
 export function Capabilities() {
-  const reduce = useReducedMotion();
-
   return (
-    <section
-      id="capabilities"
-      className="relative isolate flex min-h-[78vh] scroll-mt-28 items-center overflow-hidden border-y border-foreground/10 py-24 md:py-28"
-    >
-      {/* Background: tamed metallic ribbon (or a static wash for reduced motion) */}
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        {reduce ? (
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,color-mix(in_oklab,var(--foreground)_8%,transparent),transparent_70%)]" />
-        ) : (
-          <TwistingRibbon
-            className="absolute inset-0 size-full rounded-none opacity-90"
-            segments={340}
-            waveAmplitude={1.25}
-            twistCycles={5}
-            ribbonWidth={36}
-            darkColors={RIBBON_DARK}
-            lightColors={RIBBON_LIGHT}
-          />
-        )}
-        {/* Radial scrim: just enough darkening behind the centered text for
-            legibility, while the colored ribbon stays clearly visible. */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_66%_58%_at_50%_50%,color-mix(in_oklab,var(--background)_64%,transparent),color-mix(in_oklab,var(--background)_8%,transparent))]" />
-        {/* fade into the section borders top & bottom */}
-        <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-background to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent" />
-      </div>
+    <section id="capabilities" className="scroll-mt-18 py-20 md:py-28">
+      <Container className="flex flex-col gap-12">
+        <SectionHeading
+          title="What we can build for you"
+          description="One team from the database to the pixel, with the algorithms background for the parts others route around."
+        />
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+          {CAPABILITIES.map(({ icon: Icon, title, body, items, tone, wide }) => (
+            <Reveal key={title} className={cn("flex", wide && "md:col-span-2")}>
+              <article className={cn("flex w-full flex-col gap-10 rounded-lg p-7 md:p-9", TONES[tone])}>
+                <Icon aria-hidden className="size-10" strokeWidth={1.75} />
+                <div className="mt-auto flex flex-col gap-3">
+                  <h3 className="text-2xl font-extrabold tracking-tight md:text-3xl">{title}</h3>
+                  <p className="max-w-md leading-relaxed text-pretty">{body}</p>
+                  <ul className="mt-2 flex flex-wrap gap-2">
+                    {items.map((i) => (
+                      <Chip key={i}>{i}</Chip>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
 
-      <Container className="flex flex-col items-center gap-8 text-center">
-        <Reveal className="flex flex-col items-center gap-4">
-          <Eyebrow>Capabilities</Eyebrow>
-          <p className="max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground md:text-xl">
-            We&apos;re built for the part of the project everyone else routes
-            around. What we&apos;re great at:
-          </p>
-        </Reveal>
-
-        {reduce ? (
-          <p className="text-3xl font-bold uppercase tracking-wider text-foreground md:text-5xl">
-            Problem solving · System design · Applied AI
-          </p>
-        ) : (
-          <FlipFadeText
-            words={PHRASES}
-            interval={3800}
-            letterDuration={0.5}
-            staggerDelay={0.045}
-            exitStaggerDelay={0.028}
-            className="min-h-[420px] md:min-h-[460px]"
-            textClassName="flex-wrap justify-center text-[clamp(2.25rem,10vw,3.25rem)] md:flex-nowrap md:text-[clamp(1.35rem,5vw,3.25rem)] gap-x-[0.04em] gap-y-0 font-bold uppercase tracking-tight text-foreground"
-          />
-        )}
+        <div className="flex flex-col gap-4 border-t border-line pt-8">
+          <h3 className="text-lg font-bold">Tools we work in</h3>
+          <ul className="flex flex-wrap gap-2">
+            {STACK.map((s) => (
+              <Chip key={s} className="bg-surface text-sm">{s}</Chip>
+            ))}
+          </ul>
+        </div>
       </Container>
     </section>
   );

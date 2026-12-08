@@ -1,178 +1,235 @@
 import {
-  Code2,
-  Layers,
-  Compass,
-  Workflow,
-  Hammer,
-  Rocket,
+  Bot,
+  Cpu,
+  Database,
+  Gauge,
+  Plug,
+  Smartphone,
   type LucideIcon,
 } from "lucide-react";
 
-export type NavItem = { label: string; href: string };
+import ftcShot from "@/assets/work/ftc-scorer.jpg";
+import businessShot from "@/assets/work/feast-business.jpg";
+import adminShot from "@/assets/work/feast-admin.jpg";
 
-export const NAV_ITEMS: NavItem[] = [
-  { label: "Services", href: "#services" },
-  { label: "Projects", href: "#projects" },
-  { label: "Team", href: "#team" },
-  { label: "Contact", href: "#contact" },
-];
+/** Block colours. Each pairs a fill with the only text colour allowed on it. */
+export const TONES = {
+  cobalt: "bg-cobalt text-white",
+  violet: "bg-violet text-white",
+  tangerine: "bg-tangerine text-ink",
+  lime: "bg-lime text-ink",
+  pink: "bg-pink text-ink",
+  aqua: "bg-aqua text-ink",
+  ink: "bg-ink text-white",
+} as const;
+export type Tone = keyof typeof TONES;
 
-// --- Credibility band -------------------------------------------------------
+export const CONTACT_EMAIL = "hello@feastapp.ro";
 
-export type Stat = { value: number; suffix?: string; label: string; sub: string };
+export const STATS = [
+  { value: "14", label: "National medals", sub: "Informatics and AI Olympiads", tone: "lime" },
+  { value: "4", label: "International medals", sub: "Informatics", tone: "tangerine" },
+  { value: "100+", label: "Contests", sub: "National and international", tone: "pink" },
+  { value: "4", label: "Hackathons won", sub: "By the core team", tone: "aqua" },
+] as const;
 
-export const STATS: Stat[] = [
-  { value: 14, label: "National medals", sub: "Informatics & AI Olympiads" },
-  { value: 4, label: "International medals", sub: "Informatics " },
-  { value: 100, suffix: "+", label: "Contests participated", sub: "national + international" },
-  { value: 4, label: "Hackathons won", sub: "on the core team" },
-];
-
-export const COMPETITIONS: string[] = [
-  "ONAI — Olimpiada Nationalain AI",
-  "CEOI — Central European OI",
-  "Info1Cup - international informatics contest",
+export const COMPETITIONS = [
+  "ONAI, National AI Olympiad",
+  "CEOI, Central European Olympiad in Informatics",
+  "Info1Cup",
   "Balkan Olympiad in Informatics",
   "National Informatics Olympiad",
 ];
 
-// --- Services ---------------------------------------------------------------
-
-export type Service = {
+export type Capability = {
   icon: LucideIcon;
-  kicker: string;
   title: string;
-  pitch: string;
-  capabilities: string[];
+  body: string;
+  items: string[];
+  tone: Tone;
+  wide?: boolean;
 };
 
-export const SERVICES: Service[] = [
+export const CAPABILITIES: Capability[] = [
   {
-    icon: Code2,
-    kicker: "Track 01",
-    title: "Custom Software for Clients",
-    pitch:
-      "Greenfield products and load-bearing systems — architected, shipped, and owned alongside your team.",
-    capabilities: ["Web & mobile platforms", "AI / ML systems", "Data & infrastructure", "Performance rescue"],
+    icon: Smartphone,
+    title: "Web and mobile platforms",
+    body: "Products people open every day, from the first screen to the admin console behind it.",
+    items: ["React", "Next.js", "React Native", "TypeScript"],
+    tone: "cobalt",
+    wide: true,
   },
   {
-    icon: Layers,
-    kicker: "Track 02",
-    title: "Our Own App Ecosystem",
-    pitch:
-      "A growing family of products we build, fund, and operate — proving the standard we hold client work to.",
-    capabilities: ["Developer tooling", "AI agents", "Productivity apps", "Open-source"],
+    icon: Cpu,
+    title: "AI and ML systems",
+    body: "Models that do a real job inside your product, built by AI Olympiad medalists.",
+    items: ["Python", "PyTorch"],
+    tone: "lime",
+  },
+  {
+    icon: Bot,
+    title: "AI agents and developer tools",
+    body: "Automation that takes repetitive work off your team.",
+    items: ["Agents", "Tooling", "Open source"],
+    tone: "pink",
+  },
+  {
+    icon: Plug,
+    title: "Integrations and realtime",
+    body: "Checkout, point of sale and live data, wired together so every transaction counts once.",
+    items: ["POS integration", "WebSockets", "GraphQL"],
+    tone: "tangerine",
+    wide: true,
+  },
+  {
+    icon: Database,
+    title: "Data and infrastructure",
+    body: "Schemas, pipelines and deployments that stay calm as you grow.",
+    items: ["PostgreSQL", "Redis", "Docker", "Kubernetes"],
+    tone: "aqua",
+  },
+  {
+    icon: Gauge,
+    title: "Performance rescue",
+    body: "Slow or fragile system? Profiling and algorithms are what we trained on.",
+    items: ["Rust", "Go", "Profiling"],
+    tone: "violet",
+    wide: true,
   },
 ];
 
-// --- Projects ---------------------------------------------------------------
+export const FEAST = {
+  name: "Feast",
+  intro:
+    "Our own loyalty platform. It helps businesses reward their customers, and helps customers get rewarded for coming back.",
+  tags: ["React Native", "Next.js", "TypeScript", "PostgreSQL", "POS integration", "WebSockets"],
+  parts: [
+    { name: "Feast app", body: "Where customers collect and redeem their rewards." },
+    { name: "Feast Kiosk", body: "In store, plugged into checkout, verifying the points on every transaction." },
+    { name: "Feast Admin", body: "Where owners manage menus, promotions and analytics." },
+    { name: "Feast Business", body: "The public site that explains Feast to businesses." },
+  ],
+  shots: [
+    { src: businessShot, alt: "Feast Business landing page", label: "business.feastapp.ro", href: "https://business.feastapp.ro/" },
+    { src: adminShot, alt: "Feast Admin sign-in screen", label: "admin.feastapp.ro", href: "https://admin.feastapp.ro/login" },
+  ],
+};
 
 export type Project = {
   name: string;
-  kind: "Client" | "Ecosystem";
-  outcome: string;
+  kind: string;
+  summary: string;
+  highlights: string[];
   tags: string[];
-  href: string;
-  /** Hue (deg) used to tint the generated mockup. Stays achromatic-leaning. */
-  hue: number;
+  tone: Tone;
+  image?: { src: string; alt: string };
+  href?: string;
 };
 
 export const PROJECTS: Project[] = [
   {
-    name: "FTC SCORER PRO",
-    kind: "Client",
-    outcome:
-      "Aplicația FTC Into the Deep Scoring este un instrument cuprinzător conceput pentru echipele care participă la sezonul „Into the Deep”. Această aplicație simplifică calculele de punctaj, facilitând urmărirea punctelor în timpul meciurilor și include o funcție de simulare a meciurilor care permite echipelor să simuleze meciuri complete, ajutându-le să își creeze strategii și să își optimizeze performanța.",
+    name: "FTC Scorer Pro",
+    kind: "Mobile app",
+    summary:
+      "A scoring app for FIRST Tech Challenge teams playing the Into the Deep season.",
+    highlights: [
+      "Tracks points live during a match",
+      "Simulates full matches to plan strategy",
+      "Saves match history for review",
+    ],
     tags: ["React Native", "TypeScript", "Node.js", "PostgreSQL"],
+    tone: "lime",
+    image: { src: ftcShot, alt: "FTC Scorer Pro screens on Google Play" },
     href: "https://play.google.com/store/apps/details?id=com.SoftHoardersApp&hl=ro",
-    hue: 35,
-  },
-  {
-    name: "Feast",
-    kind: "Ecosystem",
-    outcome:
-      "The loyalty platform that powers the Feast ecosystem — helping businesses reward their customers and helping customers get rewarded for their loyalty.",
-    tags: ["React Native", "POS integration", "WebSockets"],
-    href: "https://admin.feastapp.ro/login",
-    hue: 165,
-  },
-  {
-    name: "Feast Business",
-    kind: "Ecosystem",
-    outcome:
-      " The business card behind Feast — helping businesses undersand Feast better.",
-    tags: ["Next.js", "TypeScript", "Tailwind", "PostgreSQL"],
-    href: "https://business.feastapp.ro/",
-    hue: 215,
-  },
-  {
-    name: "Feast Kiosk",
-    kind: "Ecosystem",
-    outcome:
-      "In-store kiosk that plugs into checkout and verifies the points added on every transaction.",
-    tags: ["React Native", "POS integration", "WebSockets"],
-    href: "https://business.feastapp.ro/",
-    hue: 165,
-  },
-   {
-    name: "Feast Admin",
-    kind: "Ecosystem",
-    outcome:
-      "The platform that business owners use to manage their Feast account, view analytics, manage their menius, promotions, and more.",
-    tags: ["React Native", "POS integration", "WebSockets"],
-    href: "https://admin.feastapp.ro/login",
-    hue: 165,
   },
   {
     name: "Erasmus Platform",
-    kind: "Client",
-    outcome:
-      "An Erasmus programme platform built for Colegiul Național Frații Buzești to run applications and mobilities.",
+    kind: "Client platform",
+    summary:
+      "An Erasmus programme platform built for Colegiul Național Frații Buzești.",
+    highlights: ["Handles applications", "Runs mobilities"],
     tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
-    href: "https://erasmus.softhoarders.me/",
-    hue: 255,
+    tone: "violet",
+    // No link: erasmus.softhoarders.me was unreachable when this was written.
   },
 ];
 
-// --- Process ----------------------------------------------------------------
-
-export type Step = { icon: LucideIcon; index: string; title: string; body: string };
-
-export const PROCESS: Step[] = [
+export const SERVICES = [
   {
-    icon: Compass,
-    index: "01",
-    title: "Discovery",
-    body: "We map the real problem, its constraints, and the system it has to live inside.",
+    kicker: "For clients",
+    title: "Custom software",
+    pitch:
+      "New products and load-bearing systems, architected, shipped and owned alongside your team.",
+    points: ["Web and mobile platforms", "AI and ML systems", "Data and infrastructure", "Performance rescue"],
+    tone: "ink" as Tone,
   },
   {
-    icon: Workflow,
-    index: "02",
-    title: "Architecture",
-    body: "Decisions made for the next five years — not just the next sprint.",
-  },
-  {
-    icon: Hammer,
-    index: "03",
-    title: "Build",
-    body: "Tight feedback loops, production-grade from the first commit.",
-  },
-  {
-    icon: Rocket,
-    index: "04",
-    title: "Grow",
-    body: "We stay — instrumenting, scaling, and compounding the system over time.",
+    kicker: "For ourselves",
+    title: "Our own products",
+    pitch:
+      "A growing family of products we build, fund and operate. It is how we prove the standard we hold client work to.",
+    points: ["Developer tooling", "AI agents", "Productivity apps", "Open source"],
+    tone: "cobalt" as Tone,
   },
 ];
 
-// --- Contact / socials ------------------------------------------------------
+export type Member = {
+  name: string;
+  role: string;
+  focus: string;
+  tone: Tone;
+  photo?: string;
+  /** Placeholders show in `npm run dev` only and are left out of the build. */
+  placeholder?: boolean;
+};
 
-export const CONTACT_EMAIL = "hello@feastapp.ro";
+const slot = (n: number, tone: Tone): Member => ({
+  name: `Team member ${n}`,
+  role: "Role",
+  focus: "One line on what this person builds and any medals they hold.",
+  tone,
+  placeholder: true,
+});
 
-export type Social = { label: string; href: string };
+// TODO: replace each slot with a real person and drop `placeholder`.
+export const TEAM: Member[] = [slot(1, "cobalt"), slot(2, "tangerine"), slot(3, "lime"), slot(4, "pink")];
 
-export const SOCIALS: Social[] = [
-  { label: "GitHub", href: "https://github.com" },
-  { label: "X", href: "https://x.com" },
-  { label: "LinkedIn", href: "https://linkedin.com" },
+export const VISIBLE_TEAM = TEAM.filter((m) => import.meta.env.DEV || !m.placeholder);
+
+export const PROCESS = [
+  { title: "Discovery", body: "We map the real problem, its constraints and the system it has to live inside.", tone: "lime" as Tone },
+  { title: "Architecture", body: "Decisions made for the next five years, not just the next sprint.", tone: "aqua" as Tone },
+  { title: "Build", body: "Tight feedback loops, production-grade from the first commit.", tone: "pink" as Tone },
+  { title: "Grow", body: "We stay, instrumenting and scaling the system over time.", tone: "tangerine" as Tone },
+];
+
+export const STACK = [
+  "TypeScript", "React", "Next.js", "React Native", "Node.js", "Python", "PyTorch",
+  "Rust", "Go", "PostgreSQL", "Redis", "GraphQL", "Docker", "Kubernetes",
+];
+
+export const FAQ = [
+  {
+    q: "What kind of projects do you take on?",
+    a: "New web and mobile products, AI and ML systems, data and infrastructure work, and rescuing systems that have become slow or fragile.",
+  },
+  {
+    q: "Do you stay after launch?",
+    a: "Yes. We set up each engagement as a system that keeps improving, and we stay to instrument and scale it.",
+  },
+  {
+    q: "Do you only do client work?",
+    a: "No. We also build and run our own products, such as the Feast loyalty platform.",
+  },
+  {
+    q: "How do we start?",
+    a: "Email us and tell us about the hard part. We start with discovery: the real problem and its constraints.",
+  },
+];
+
+export const NAV_ITEMS = [
+  { label: "Capabilities", href: "#capabilities" },
+  { label: "Work", href: "#work" },
+  ...(VISIBLE_TEAM.length ? [{ label: "Team", href: "#team" }] : []),
+  { label: "FAQ", href: "#faq" },
 ];
