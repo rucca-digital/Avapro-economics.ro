@@ -1,0 +1,1 @@
+import"./client-B_P3uMsJ.js";import{t as e}from"./Shell-DMVuEtHu.js";import{t}from"./LegalPages-cAB-nXvM.js";e(t,e=>e.meta.cookies);

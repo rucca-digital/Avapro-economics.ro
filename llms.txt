@@ -1,0 +1,126 @@
+# AvaPro
+
+> AvaPro este o firmă de dezvoltare software din Craiova, fondată de olimpici la informatică. Site-uri de prezentare, optimizare SEO și GEO, design, aplicații web și mobile, agenți AI, software la comandă, plus verificare, testare de securitate și rezolvare de bug-uri pentru aplicații create cu AI.
+
+English: AvaPro is a software development company in Craiova, Romania, founded by informatics olympiad medalists. Presentation websites, SEO and GEO, design, web and mobile apps, AI agents, custom software, and audits, security testing and bug fixing for AI-built apps.
+
+- Locație: Craiova, județul Dolj, România. Lucrăm cu clienți din toată România, online sau față în față, în română și engleză.
+- Telefon: +40 773 851 782
+- Email: hello@feastapp.ro
+- Denumire: AVAPRO ECONOMICS S.R.L.
+- CUI: 46977420
+- Nr. Reg. Com.: J2022002801168 (J16/2801/2022)
+- Site: https://avaproeconomics.com/
+
+## Servicii
+
+### Rapid de lansat
+
+- **Site-uri de prezentare**: Un site rapid și modern pentru afacerea ta, în română și engleză, care se încarcă instant pe orice telefon.
+- **Design**: UI/UX, landing page-uri și identitate vizuală, ca afacerea ta să arate la fel de bine cum lucrezi.
+- **SEO**: Optimizare SEO tehnică, viteză și conținut structurat, ca afacerea ta să fie găsită și afișată mai sus în Google.
+- **GEO**: Optimizare pentru asistenții AI (Generative Engine Optimisation), ca afacerea ta să apară în răspunsurile ChatGPT, Gemini și Perplexity.
+
+### Gândite să crească
+
+- **Aplicații web și mobile**: Platforme, dashboard-uri și aplicații iOS / Android, ca Feast.
+- **Agenți AI și automatizări**: Agenți vocali, asistenți și fluxuri care preiau munca repetitivă a echipei tale.
+- **Software la comandă**: Instrumente interne și integrări, ca Declarații Bulk pentru contabili.
+- **Optimizare de performanță**: Un site sau o aplicație lentă ori instabilă, făcută din nou rapidă și sigură.
+
+### Ai construit cu AI? O facem gata de producție
+
+- **Verificarea codului scris cu AI**: Citim codul scris de Cursor, Lovable, Bolt, v0 sau ChatGPT și îți spunem pe înțelesul tău ce e solid și ce o să cedeze.
+- **Testarea securității**: Chei expuse, baze de date deschise, autentificare lipsă, injecții: breșele lăsate cel mai des de uneltele AI, găsite și închise înainte să le găsească altcineva.
+- **Scalare**: Baza de date, interogările, cache-ul și infrastructura pregătite să țină când vin utilizatorii reali, nu doar în demo.
+- **Rezolvarea bug-urilor**: Bug-urile în jurul cărora AI-ul se învârte în cerc, găsite la rădăcină și rezolvate definitiv, cu teste ca să nu revină.
+
+## Proiecte
+
+- **Feast** (Produsul nostru · loialitate și marketing pentru restaurante): Restaurantele din România țin loialitatea pe cartonașe cu ștampile și postări răzlețe. Proprietarii nu văd cine revine și nici de ce. O singură platformă, patru aplicații, live acum. Link: https://business.feastapp.ro/
+- **Declarații Bulk** (Aplicație desktop · pentru contabili): Contabilii depun lunar aceleași declarații ANAF pentru multe firme, autentificându-se și încărcându-le pe rând, una câte una. Un dosar întreg de declarații, depus și urmărit dintr-o singură rulare. Link: http://algoritmus.ro/declaratii-bulk
+- **Agent vocal** (AI · agent conversațional pentru telefon): Apelurile telefonice nu scalează. Fiecare apel cere un om la telefon, iar după ce se încheie nimeni nu mai vede ce s-a spus. O platformă vocală completă, containerizată cu Docker, gata de lansare și de scalare.
+- **FTC Scorer Pro** (Aplicația noastră · competiții de robotică): Echipele FIRST Tech Challenge punctează meciurile de mână și își fac strategia după ureche, cu reguli care se schimbă în fiecare sezon. Publicată pe Google Play pentru sezonul Into the Deep. Link: https://play.google.com/store/apps/details?id=com.SoftHoardersApp&hl=ro
+- **Platforma Erasmus** (Proiect pentru client · educație): Un colegiu național avea nevoie de un singur loc pentru programul Erasmus+, de la prima candidatură a unui elev până la ultima mobilitate. Livrată Colegiului Național „Frații Buzești”.
+
+## Echipa
+
+- **Vlad-Andrei Nistor**, Tech lead · Produs. Bronz, Olimpiada Națională de Informatică. Tech lead la Feast, de la arhitectură la produsul de bază. A construit un agent vocal pe LiveKit + OpenAI care poartă apeluri telefonice reale și FTC Scorer Pro, publicată pe Google Play. Fondatorul Quantum Minds, un club de AI pentru elevi. (https://github.com/Nistor-VladAndrei)
+- **David-Ioan Curcă**, Algoritmi și securitate. Aur, Olimpiada Balcanică de Informatică pentru Juniori. Aur pentru România la JBOI 2023, aur și argint la Olimpiada Națională de Informatică, medalii la olimpiadele naționale de AI și securitate cibernetică. A construit Declarații Bulk pentru contabili și, împreună cu Vlad, platforma Feast. (https://codeforces.com/profile/divad)
+
+## De ce AvaPro
+
+Oamenii care îți construiesc produsul au rezolvat deja unele dintre cele mai grele probleme din lume. Problemele de olimpiadă sunt gândite astfel încât aproape nimeni să nu le rezolve. Echipa noastră le rezolvă de ani de zile, la informatică, AI și securitate cibernetică, la nivel național și internațional. Produsul tău primește aceeași gândire: găsim problema reală, alegem soluția optimă și livrăm cod care rezistă.
+
+## Cum lucrăm
+
+1. **Analiză**: Înțelegem problema reală, constrângerile ei și contextul în care trebuie să funcționeze soluția.
+2. **Arhitectură**: Decizii luate pentru următorii cinci ani, nu doar pentru următorul sprint.
+3. **Dezvoltare**: Livrăm des, ca să vezi progresul. Cod gata de producție încă din prima zi.
+4. **Creștere**: Rămânem alături și după lansare: măsurăm, îmbunătățim și scalăm pe măsură ce crește numărul de utilizatori.
+
+## Întrebări frecvente
+
+### Ce face AvaPro?
+
+AvaPro este o firmă de dezvoltare software din Craiova, fondată de olimpici la informatică. Facem site-uri de prezentare, optimizare SEO și GEO, design, aplicații web și mobile, agenți AI și software la comandă, pentru clienți din toată România.
+
+### Faceți și site-uri de prezentare simple?
+
+Da. Un site de prezentare rapid și modern, în română și engleză, optimizat pentru Google, este unul dintre cele mai frecvente proiecte ale noastre. Proiectele mici primesc aceeași atenție ca cele mai mari.
+
+### Ce este GEO și de ce contează?
+
+GEO (Generative Engine Optimisation) înseamnă optimizarea site-ului astfel încât afacerea ta să apară în răspunsurile asistenților AI, precum ChatGPT, Gemini sau Perplexity. Structurăm conținutul, datele firmei și întrebările frecvente astfel încât aceste sisteme să te găsească și să te citeze corect.
+
+### Puteți verifica o aplicație pe care am făcut-o cu AI?
+
+Da. Verificăm software creat cu unelte precum Cursor, Lovable, Bolt, v0 sau ChatGPT: analizăm codul, testăm securitatea, rezolvăm bug-urile și o pregătim să scaleze, ca să o poți pune în fața utilizatorilor reali fără griji.
+
+### Cât costă un site sau o aplicație?
+
+Depinde de numărul de pagini, de conținut și de funcționalități. După un apel scurt primești o estimare scrisă, ca să știi costul înainte să înceapă lucrul.
+
+### Cât durează realizarea?
+
+Un site de prezentare durează de obicei de la câteva zile la câteva săptămâni. O aplicație web sau mobilă, ori o platformă mai mare, durează câteva luni. Primești un termen împreună cu estimarea.
+
+### Lucrați doar cu firme din Craiova?
+
+Nu. Suntem în Craiova și lucrăm cu clienți din toată România, online sau față în față, în română sau în engleză.
+
+### Cine lucrează efectiv la proiectul meu?
+
+Echipa fondatoare: Vlad-Andrei Nistor și David-Ioan Curcă, medaliați la olimpiadele naționale și internaționale de informatică. Vorbești direct cu ei, fără intermediari.
+
+### Cât costă un proiect?
+
+Depinde de complexitate. După un apel scurt îți trimitem o estimare scrisă, ca să știi costul înainte să începem.
+
+### Lucrați și la proiecte mici?
+
+Da. Site-urile de prezentare, redesign-urile, SEO și GEO sunt o parte importantă din ce facem și primesc aceeași atenție ca proiectele noastre cele mai mari.
+
+### Cât durează?
+
+Un site de prezentare durează de obicei de la câteva zile la câteva săptămâni, platformele mai mari luni de zile. Primești un termen împreună cu estimarea.
+
+### Ce se întâmplă după ce trimit?
+
+Citim răspunsurile, îți scriem în 24 de ore și propunem un apel scurt ca să înțelegem bine problema.
+
+### Semnați un NDA?
+
+Da. Semnăm cu plăcere un NDA înainte să ne dai detaliile.
+
+## Pagini
+
+- [Acasă](https://avaproeconomics.com/): AvaPro este o firmă de dezvoltare software din Craiova, fondată de olimpici la informatică. Site-uri de prezentare, optimizare SEO și GEO, design, aplicații web și mobile, agenți AI, software la comandă, plus verificare, testare de securitate și rezolvare de bug-uri pentru aplicații create cu AI.
+- [Echipa](https://avaproeconomics.com/team/): Echipa AvaPro: Vlad-Andrei Nistor și David-Ioan Curcă, medaliați la olimpiadele naționale și internaționale de informatică, care construiesc software în Craiova.
+- [Contact și ofertă](https://avaproeconomics.com/contact/): Cere o ofertă pentru un site, o aplicație sau software la comandă de la AvaPro, Craiova. Telefon 0773 851 782. Răspundem în 24 de ore.
+
+## Optional
+
+- [Termeni și condiții](https://avaproeconomics.com/terms/)
+- [Politica de confidențialitate](https://avaproeconomics.com/privacy/)
+- [Politica de cookies](https://avaproeconomics.com/cookies/)
